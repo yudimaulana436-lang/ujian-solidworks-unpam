@@ -14,12 +14,13 @@ button:hover{background:var(--muda)}button.u{background:var(--biru);border-color
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* awal */
 #awal{max-width:1080px;margin:0 auto;padding:28px 16px}#awal .lembar{display:grid;grid-template-columns:1.1fr 1fr}
-#awal .ket,#awal form{padding:38px 36px}#awal form{border-left:1.5px solid var(--garis)}
+#awal .ket,#awal .akun{padding:38px 36px}#awal .akun{border-left:1.5px solid var(--garis)}
 #awal h1{font-size:clamp(34px,5vw,50px)}#awal ul{padding-left:20px;margin:18px 0}#awal li{margin:7px 0}
 .angka{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--garis);margin-top:24px}.angka div{padding:10px 12px}.angka div+div{border-left:1.5px solid var(--garis)}.angka b{display:block;font:700 30px/1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--biru)}.angka span{font-size:14px}
-label{display:block;font-weight:600;margin:14px 0 4px}input[type=text]{width:100%;height:48px;padding:0 12px;border:1.5px solid var(--garis);border-radius:3px;background:#fff}
+label{display:block;font-weight:600;margin:14px 0 4px}input[type=text],input[type=password]{width:100%;height:48px;padding:0 12px;border:1.5px solid var(--garis);border-radius:3px;background:#fff}
+.tab{display:grid;grid-template-columns:1fr 1fr;margin-bottom:22px}.tab button+button{border-left:0}.akun h2{font-size:28px}.bantu{font-size:14px;color:var(--redup);margin:5px 0 0;line-height:1.35}#fl .bantu{margin-top:14px}.prof{display:flex;gap:16px;margin:18px 0}.prof img{width:84px;height:133px;object-fit:cover;border:1.5px solid var(--garis);flex:none}.prof b{display:block;font-size:20px;line-height:1.2}.prof span{display:block;margin:4px 0 12px}.prof button{min-height:40px}
 .setuju{display:flex;gap:10px;font-weight:400;margin:18px 0;font-size:16px}.setuju input{width:22px;height:22px;flex:none}
-.galat{color:var(--merah);font-weight:600;min-height:1.5em;margin:8px 0}form .u{width:100%}.ftb{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start}.ftb canvas{width:104px;height:165px;border:1.5px solid var(--garis);background:var(--muda);touch-action:none;cursor:grab}.ftb p{font-size:14px;line-height:1.35;margin:6px 0;color:var(--redup)}.ftb input{width:100%;font-size:15px}.ftb label{margin:6px 0 0;font-size:15px}
+.galat{color:var(--merah);font-weight:600;min-height:1.5em;margin:8px 0}.akun form .u{width:100%}.ftb{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start}.ftb canvas{width:104px;height:165px;border:1.5px solid var(--garis);background:var(--muda);touch-action:none;cursor:grab}.ftb p{font-size:14px;line-height:1.35;margin:6px 0;color:var(--redup)}.ftb input{width:100%;font-size:15px}.ftb label{margin:6px 0 0;font-size:15px}
 .coba{background:var(--kuning);padding:8px 16px;text-align:center;font-weight:600;font-size:15px}
 /* ujian: pas satu layar */
 #ujian{height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;padding:12px;gap:10px;user-select:none;-webkit-user-select:none}
@@ -37,25 +38,27 @@ label{display:block;font-weight:600;margin:14px 0 4px}input[type=text]{width:100
 /* tirai */
 .tirai{position:fixed;inset:0;background:#16202bf5;display:grid;place-items:center;padding:16px;z-index:9;overflow:auto}.tirai>div{background:#fff;padding:32px;max-width:540px;width:100%;border-top:12px solid var(--biru)}.tirai.m{background:#8f0a20}.tirai.m>div{border-color:var(--merah)}.tirai h2{font-size:32px}.tirai .t{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 #akhir{max-width:720px;margin:0 auto;padding:36px 16px}#akhir .lembar{padding:38px 36px}#akhir h1{font-size:38px}#akhir textarea{width:100%;height:110px;font:13px/1.4 monospace;border:1.5px solid var(--garis);padding:10px}.kirim{padding:14px 16px;margin:20px 0;background:var(--muda);font-weight:600}.kirim.g{background:#fde7ea;color:#8f0a20}.kirim.ok{background:#dff3e4;color:#0c5426}#akhir .t{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-@media(max-width:820px){#awal .lembar{grid-template-columns:1fr}#awal form{border-left:0;border-top:1.5px solid var(--garis)}#awal .ket,#awal form{padding:28px 24px}
+@media(max-width:820px){#awal .lembar{grid-template-columns:1fr}#awal .akun{border-left:0;border-top:1.5px solid var(--garis)}#awal .ket,#awal .akun{padding:28px 24px}
 #ujian{padding:8px;gap:8px}.badan{grid-template-columns:1fr;grid-template-rows:1fr auto}.nav{padding:8px;outline:0}.nav p,.nav small{display:none}.nav{display:flex;gap:6px;overflow-x:auto}.nav div{display:flex;margin:0}.nav button{width:42px;min-height:42px;flex:none}#soal{padding:20px 18px}#soal .tanya{font-size:18px}.atas{gap:10px}.atas h2{font-size:17px}.waktu{font-size:22px}.langgar span{display:none}.etiket{display:none}.nav div{flex:none}.bawah{flex-wrap:wrap}.bawah button{flex:1 1 30%;padding:0 6px}#bW{display:none}#bK{flex-basis:100%}}
 </style></head><body>
 <div class="coba" id="coba" hidden>Mode uji coba: halaman ini dibuka dari komputer sendiri, jadi hasilnya tidak dikirim.</div>
 <main id="awal"><div class="lembar"><div class="ket">
 <h1>Ujian SolidWorks</h1><p>Pelatihan SolidWorks, Teknik Industri Universitas Pamulang</p>
 <div class="angka"><div><b>20</b><span>pilihan ganda</span></div><div><b>10</b><span>esai</span></div><div><b id="dur"></b><span>menit</span></div></div>
-<ul><li>Ujian hanya boleh memakai <b>satu layar</b>. Lepaskan monitor kedua sebelum mulai.</li>
+<ul><li>Daftar sekali dengan NIM, lalu masuk memakai NIM dan kata sandi.</li>
+<li>Ujian hanya boleh memakai <b>satu layar</b>. Lepaskan monitor kedua sebelum mulai.</li>
 <li>Ujian berjalan dalam layar penuh. Membuka tab, aplikasi, atau layar lain dicatat sebagai <b>pelanggaran</b>.</li>
 <li id="atSw"><b>SolidWorks boleh dipakai</b>, tetapi hanya lewat tombol <b>Buka SolidWorks</b>. Waktu pemakaiannya dicatat dan waktu ujian tetap berjalan.</li>
-<li id="atTol"></li><li>Buka SolidWorks sebelum mulai, matikan notifikasi, dan tutup aplikasi lain. Siapkan kertas coretan dan kalkulator fisik.</li><li>Jawaban tersimpan otomatis dan terkirim saat dikumpulkan atau saat waktu habis.</li><li>Sertifikat Peserta dapat diunduh setelah hasil terkirim.</li></ul>
-</div><form id="fm" autocomplete="off"><h2 style="font-size:28px">Data peserta</h2>
-<label for="nim">NIM</label><input type="text" id="nim" inputmode="numeric" maxlength="15">
-<label for="nama">Nama lengkap</label><input type="text" id="nama" maxlength="80">
-<label for="kelas">Kode kelas</label><input type="text" id="kelas" maxlength="20" placeholder="07TIDP005">
-<label for="ft">Pas foto untuk sertifikat</label><div class="ftb"><canvas id="fc" width="208" height="330" aria-label="Pratinjau foto" role="img"></canvas><div><input type="file" id="ft" accept="image/*"><p>Wajah terlihat jelas, tegak, dan rapi. Foto tercetak di sertifikat dan dikirim ke dosen bersama hasil ujian.</p><div id="fa" hidden><label for="fz">Perbesar</label><input type="range" id="fz" min="1" max="3" step="0.02" value="1"><p>Geser foto pada kotak untuk mengatur posisinya.</p></div></div></div>
-<div id="kk" hidden><label for="kode">Kode akses dari dosen</label><input type="text" id="kode" maxlength="40"></div>
-<label class="setuju"><input type="checkbox" id="ok"><span>Saya mengerjakan sendiri dan memahami aturan satu layar.</span></label>
-<p class="galat" id="gl" role="alert"></p><button class="u">Mulai ujian</button></form></div></main>
+<li id="atTol"></li><li>Buka SolidWorks sebelum mulai, matikan notifikasi, dan tutup aplikasi lain. Siapkan kertas coretan dan kalkulator fisik.</li><li>Jawaban tersimpan otomatis dan terkirim saat dikumpulkan atau saat waktu habis.</li><li>Sertifikat Peserta dapat diunduh setelah hasil terkirim, atau nanti dengan masuk lagi.</li></ul>
+</div><div class="akun"><div class="tab" id="tab"><button type="button" id="tM" class="u" aria-pressed="true">Masuk</button><button type="button" id="tD" aria-pressed="false">Daftar</button></div>
+<form id="fl"><h2>Masuk</h2><label for="lnim">NIM</label><input type="text" id="lnim" inputmode="numeric" maxlength="15" autocomplete="username"><label for="lsd">Kata sandi</label><input type="password" id="lsd" maxlength="72" autocomplete="current-password"><p class="galat" id="gm" role="alert"></p><button class="u">Masuk</button><p class="bantu">Belum punya akun? Pilih Daftar. Lupa kata sandi? Hubungi dosen.</p></form>
+<form id="fd" hidden><h2>Daftar akun</h2><label for="nim">NIM</label><input type="text" id="nim" inputmode="numeric" maxlength="15" autocomplete="username"><label for="nama">Nama lengkap</label><input type="text" id="nama" maxlength="80" autocomplete="name"><p class="bantu">Tulis sesuai yang ingin tercetak di sertifikat.</p><label for="kelas">Kode kelas</label><input type="text" id="kelas" maxlength="20" placeholder="07TIDP005" autocomplete="off">
+<label for="ft">Pas foto untuk sertifikat</label><div class="ftb"><canvas id="fc" width="208" height="330" aria-label="Pratinjau foto" role="img"></canvas><div><input type="file" id="ft" accept="image/*"><p>Wajah terlihat jelas, tegak, dan rapi. Foto tercetak di sertifikat dan dapat dilihat dosen.</p><div id="fa" hidden><label for="fz">Perbesar</label><input type="range" id="fz" min="1" max="3" step="0.02" value="1"><p>Geser foto pada kotak untuk mengatur posisinya.</p></div></div></div>
+<label for="sd1">Buat kata sandi</label><input type="password" id="sd1" maxlength="72" autocomplete="new-password"><p class="bantu">Minimal 6 karakter. Jangan memakai kata sandi akun lain.</p><label for="sd2">Ulangi kata sandi</label><input type="password" id="sd2" maxlength="72" autocomplete="new-password"><p class="galat" id="gd" role="alert"></p><button class="u">Daftar</button></form>
+<form id="fm" autocomplete="off" hidden><h2>Siap ujian</h2><div class="prof"><img id="pf" alt="Foto peserta"><div><b id="pn"></b><span id="pk"></span><button type="button" id="bO">Keluar</button></div></div>
+<div id="sb"><div id="kk" hidden><label for="kode">Kode akses dari dosen</label><input type="text" id="kode" maxlength="40"></div>
+<label class="setuju"><input type="checkbox" id="ok"><span>Saya mengerjakan sendiri dan memahami aturan satu layar.</span></label></div>
+<p class="galat" id="gl" role="alert"></p><button class="u" id="bA">Mulai ujian</button></form></div></div></main>
 
 <main id="ujian" hidden><div class="atas"><h2>Ujian SolidWorks</h2><div class="langgar" id="lg"></div><div class="waktu" id="wk" role="timer"></div></div>
 <div class="badan"><section class="lembar" id="soal"></section><nav class="lembar nav" id="nav" aria-label="Nomor soal"></nav></div>
@@ -2470,34 +2473,55 @@ async function rpc(f,d){const c=new AbortController(),t=setTimeout(()=>c.abort()
   try{const r=await fetch(`${ATUR.db}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:ATUR.kunci,'Content-Type':'application/json'},body:JSON.stringify(d),signal:c.signal}),j=await r.json().catch(()=>null);
     if(!r.ok){const e=new Error(j?.code==='P0001'?j.message:'Server menolak data. Periksa isian, lalu coba lagi.');e.tolak=true;throw e}return j}
   catch(e){throw e.tolak?e:new Error('Tidak dapat terhubung ke server. Periksa internet, lalu coba lagi.')}finally{clearTimeout(t)}}
-let info=COBA?{aktif:true}:null;
-async function muatInfo(){if(COBA)return;try{info=await rpc('sw_info',{p_ujian:ATUR.id});if(info?.durasi){ATUR.durasi=info.durasi;$('dur').textContent=info.durasi}$('kk').hidden=!info?.perlu_kode;$('gl').textContent=info?.aktif?'':'Ujian belum dibuka oleh dosen.'}catch(e){$('gl').textContent=e.message}}
+let AK=null;let info=COBA?{aktif:true}:null;
+async function muatInfo(){if(COBA)return;try{info=await rpc('sw_info',{p_ujian:ATUR.id});if(info?.durasi){ATUR.durasi=info.durasi;$('dur').textContent=info.durasi}$('kk').hidden=!info?.perlu_kode;$('gl').textContent=info?.aktif||AK?.hasil?'':'Ujian belum dibuka oleh dosen.'}catch(e){$('gl').textContent=e.message}}
 
 /* ---- foto peserta: dipotong dan dikecilkan di perangkat ---- */
 let F=null;
 function gbrFoto(){const c=$('fc'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,208,330);const s=Math.max(208/F.im.width,330/F.im.height)*F.z,w=F.im.width*s,h=F.im.height*s;F.x=Math.max(208-w,Math.min(0,F.x));F.y=Math.max(330-h,Math.min(0,F.y));x.imageSmoothingQuality='high';x.drawImage(F.im,F.x,F.y,w,h)}
-$('ft').onchange=()=>{const f=$('ft').files[0];$('gl').textContent='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+$('ft').onchange=()=>{const f=$('ft').files[0];$('gd').textContent='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();
   im.onload=()=>{F={im,z:1,x:0,y:0};const s=Math.max(208/im.width,330/im.height);F.x=(208-im.width*s)/2;F.y=(330-im.height*s)/3;$('fz').value=1;$('fa').hidden=false;gbrFoto();URL.revokeObjectURL(u)};
-  im.onerror=()=>{F=null;$('ft').value='';$('fa').hidden=true;$('fc').getContext('2d').clearRect(0,0,208,330);$('gl').textContent='Foto tidak dapat dibaca. Gunakan berkas JPG atau PNG.'};im.src=u};
+  im.onerror=()=>{F=null;$('ft').value='';$('fa').hidden=true;$('fc').getContext('2d').clearRect(0,0,208,330);$('gd').textContent='Foto tidak dapat dibaca. Gunakan berkas JPG atau PNG.'};im.src=u};
 $('fz').oninput=()=>{if(!F)return;const z=+$('fz').value,k=z/F.z;F.x=104-(104-F.x)*k;F.y=165-(165-F.y)*k;F.z=z;gbrFoto()};
 {let a=null;const c=$('fc');c.onpointerdown=e=>{if(F){a=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)}};c.onpointermove=e=>{if(!a)return;const r=208/c.clientWidth;F.x+=(e.clientX-a[0])*r;F.y+=(e.clientY-a[1])*r;a=[e.clientX,e.clientY];gbrFoto()};c.onpointerup=c.onpointercancel=()=>{a=null}}
 function fotoJadi(){if(!F)return'';let q=.85,d;do{d=$('fc').toDataURL('image/jpeg',q);q-=.08}while(d.length>17000&&q>.3);return d}
 
 /* ---- mulai ---- */
-$('fm').onsubmit=async e=>{e.preventDefault();const g=t=>{$('gl').textContent=t};g('');
-  const nim=$('nim').value.replace(/\s/g,''),nama=$('nama').value.trim().replace(/\s+/g,' '),kelas=$('kelas').value.trim().toUpperCase();
+/* akun: daftar dan masuk */
+const KA=K+'_akun',ingat=()=>{try{sessionStorage.setItem(KA,JSON.stringify(AK))}catch{}},lupa=()=>{AK=null;try{sessionStorage.removeItem(KA)}catch{}};
+const sudah=()=>AK?.hasil&&AK.hasil.status!=='mengerjakan';
+function pilih(m){$('tab').hidden=false;$('fm').hidden=true;$('fl').hidden=m!=='M';$('fd').hidden=m!=='D';for(const[x,y]of[['tM','M'],['tD','D']]){$(x).className=m===y?'u':'';$(x).setAttribute('aria-pressed',m===y)}}
+$('tM').onclick=()=>pilih('M');$('tD').onclick=()=>pilih('D');
+function siap(){$('tab').hidden=$('fl').hidden=$('fd').hidden=true;$('fm').hidden=false;$('pf').hidden=!AK.foto;if(AK.foto)$('pf').src=AK.foto;$('pn').textContent=AK.nama;$('pk').textContent=`${AK.nim}, kelas ${AK.kelas}`;$('gl').textContent='';
+  $('sb').hidden=!!AK.hasil;$('bA').hidden=AK.hasil?.status==='mengerjakan';$('bA').textContent=sudah()?'Unduh Sertifikat Peserta (PDF)':'Mulai ujian';
+  if(sudah())$('gl').textContent='Anda sudah menyelesaikan ujian ini.';else if(AK.hasil)$('gl').textContent='Ujian Anda sedang berjalan di perangkat atau peramban lain. Hubungi dosen bila ada kendala.';else muatInfo()}
+async function sibuk(f,t,a){const b=f.querySelector('.u[type=submit],.u:not([type])'),l=b.textContent;b.disabled=true;b.textContent=t;try{return await a()}finally{b.disabled=false;b.textContent=l}}
+$('bO').onclick=()=>{lupa();$('lsd').value='';pilih('M')};
+$('fl').onsubmit=async e=>{e.preventDefault();const g=t=>{$('gm').textContent=t};g('');const nim=$('lnim').value.replace(/\s/g,''),sandi=$('lsd').value;
+  if(!/^\d{8,15}$/.test(nim)||!sandi)return g('Isi NIM dan kata sandi.');
+  try{const a=COBA?(baca(KA)?.nim===nim?baca(KA):{galat:'Mode uji coba: NIM ini belum didaftarkan.'}):await sibuk($('fl'),'Memeriksa',()=>rpc('sw_masuk',{p_ujian:ATUR.id,p_nim:nim,p_sandi:sandi}));
+    if(a.galat)return g(a.galat);AK=a;ingat();$('lsd').value='';siap()}catch(x){g(x.message)}};
+$('fd').onsubmit=async e=>{e.preventDefault();const g=t=>{$('gd').textContent=t};g('');
+  const nim=$('nim').value.replace(/\s/g,''),nama=$('nama').value.trim().replace(/\s+/g,' '),kelas=$('kelas').value.trim().toUpperCase(),sandi=$('sd1').value;
   if(!/^\d{8,15}$/.test(nim))return g('NIM harus berupa 8 sampai 15 angka.');
   if(nama.length<3)return g('Isi nama lengkap.');if(!kelas)return g('Isi kode kelas.');
   if(ATUR.fotoWajib&&!F)return g('Pilih pas foto untuk sertifikat.');
+  if(sandi.length<6)return g('Kata sandi minimal 6 karakter.');if(sandi!==$('sd2').value)return g('Kedua kata sandi tidak sama.');
+  try{const foto=fotoJadi();if(COBA){AK={nim,nama,kelas,foto,hasil:null};simpanLS(KA,AK)}else AK=await sibuk($('fd'),'Mendaftarkan',()=>rpc('sw_daftar',{p_ujian:ATUR.id,p_nim:nim,p_nama:nama,p_kelas:kelas,p_foto:foto,p_sandi:sandi}));
+    $('sd1').value=$('sd2').value='';ingat();siap()}catch(x){g(x.message)}};
+
+$('fm').onsubmit=async e=>{e.preventDefault();const g=t=>{$('gl').textContent=t};g('');if(!AK)return pilih('M');
+  if(sudah()){const a=document.createElement('a');a.href=URL.createObjectURL(await Sertifikat.pdf([{nama:AK.nama,nim:AK.nim,kelas:AK.kelas,foto:AK.foto,angkatan:AK.hasil.angkatan?String(AK.hasil.angkatan):SERT.angkatan,selesai:Date.parse(AK.hasil.selesai),contoh:COBA}]));a.download=`Sertifikat-SolidWorks-${AK.nim}.pdf`;a.click();return}
+  const{nim,nama,kelas,foto}=AK;
   if(!$('ok').checked)return g('Centang pernyataan aturan satu layar.');
   if(tabLain())return g('Ujian sedang terbuka di tab lain. Tutup tab itu dahulu.');
   if(duaLayar())return g('Terdeteksi lebih dari satu layar. Lepaskan monitor kedua, lalu coba lagi.');
   if(!COBA&&!sentuh&&screen.isExtended===undefined)return g('Gunakan Google Chrome atau Microsoft Edge versi terbaru.');
   if(!simpanLS(K+'_tes',1))return g('Penyimpanan peramban diblokir. Jangan memakai mode penyamaran.');hapus(K+'_tes');
   if(!await penuh())return g('Izinkan layar penuh untuk memulai ujian.');
-  const foto=fotoJadi();let sesi={};
-  if(!COBA){const b=$('fm').querySelector('.u');b.disabled=true;b.textContent='Menyiapkan ujian';
-    try{sesi=await rpc('sw_mulai',{p_ujian:ATUR.id,p_nim:nim,p_nama:nama,p_kelas:kelas,p_foto:foto,p_kode:$('kode').value.trim()})}catch(x){document.exitFullscreen?.().catch(()=>{});await muatInfo();return g(x.message)}finally{b.disabled=false;b.textContent='Mulai ujian'}
+  let sesi={};
+  if(!COBA){const b=$('bA');b.disabled=true;b.textContent='Menyiapkan ujian';
+    try{sesi=await rpc('sw_mulai',{p_ujian:ATUR.id,p_sesi:AK.sesi,p_kode:$('kode').value.trim()})}catch(x){document.exitFullscreen?.().catch(()=>{});await muatInfo();if(/masuk lagi/.test(x.message)){lupa();pilih('M');$('gm').textContent=x.message;return}return g(x.message)}finally{b.disabled=false;b.textContent='Mulai ujian'}
     if(sesi.durasi)ATUR.durasi=sesi.durasi}
   const t=Date.now();
   R={v:1,uj:ATUR.id,token:sesi.token,angkatan:sesi.angkatan?String(sesi.angkatan):SERT.angkatan,foto,coba:COBA,nim,nama,kelas,mulai:t,batas:t+ATUR.durasi*6e4,urut:[...acak(PG.map(s=>s.id)),...ES.map(s=>s.id)],opsi:Object.fromEntries(PG.map(s=>[s.id,acak([0,1,2,3])])),jwb:{},ragu:{},log:[],sw:[],swOn:false,luar:false,i:0};
@@ -2583,14 +2607,14 @@ async function kirim(){if(COBA||R.terkirim)return;stat('Mengirim hasil ke dosen.
   $('bU').disabled=false;if(ok){R.terkirim=true;simpan();$('bU').hidden=true;stat('Hasil sudah terkirim ke dosen.','ok');sertif()}else stat('Hasil belum terkirim, jadi sertifikat belum tersedia. Tekan Kirim ulang, atau kirim berkas hasil ke dosen.','g')}
 $('bU').onclick=kirim;$('bC').onclick=async()=>{try{await navigator.clipboard.writeText($('kd').value)}catch{$('kd').select();document.execCommand('copy')}$('bC').textContent='Kode tersalin'};
 $('bF').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('kd').value],{type:'text/plain'}));a.download=`hasil-solidworks-${R.nim}.txt`;a.click()};
-$('bB').onclick=()=>{hapus(K);location.reload()};
+$('bB').onclick=()=>{hapus(K);if(!COBA)lupa();location.reload()};
 
 /* ---- buka kembali setelah dimuat ulang ---- */
 if(R){if(R.status){ // hasil peserta sebelumnya; kirim bila belum
     akhir();kirim();if(R.terkirim&&!COBA){$('bB').hidden=false;$('bB').textContent='Peserta lain di perangkat ini'}}
-  else if(tabLain()){tampil('awal');$('gl').textContent='Ujian sedang terbuka di tab lain. Tutup tab ini dan kembali ke tab ujian.';R=null}
+  else if(tabLain()){tampil('awal');pilih('M');$('gm').textContent='Ujian sedang terbuka di tab lain. Tutup tab ini dan kembali ke tab ujian.';R=null}
   else{hidup=true;if(R.swOn)tutupSw();tampil('ujian');if(Date.now()>=R.batas)selesai('waktu habis');
     else if(R.luar||catat('Menutup atau memuat ulang halaman')){kembali=Date.now()+ATUR.batasKembali*1e3;jalan();tirai(R.log.at(-1).j)}}}
-else{tampil('awal');muatInfo()}
+else{tampil('awal');try{AK=JSON.parse(sessionStorage.getItem(KA))}catch{}if(!AK)pilih('M');else siap()}
 }
 </script></body></html>
