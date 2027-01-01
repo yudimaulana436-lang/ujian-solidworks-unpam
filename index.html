@@ -45,14 +45,14 @@ label{display:block;font-weight:600;margin:14px 0 4px}input[type=text],input[typ
 <main id="awal"><div class="lembar"><div class="ket">
 <h1>Ujian SolidWorks</h1><p>Pelatihan SolidWorks, Teknik Industri Universitas Pamulang</p>
 <div class="angka"><div><b>20</b><span>pilihan ganda</span></div><div><b>10</b><span>esai</span></div><div><b id="dur"></b><span>menit</span></div></div>
-<ul><li>Daftar sekali dengan NIM, lalu masuk memakai NIM dan kata sandi.</li>
+<ul><li>Hanya mahasiswa dalam daftar peserta dosen yang dapat ikut. Daftar sekali, lalu masuk memakai NIM dan kata sandi.</li>
 <li>Ujian hanya boleh memakai <b>satu layar</b>. Lepaskan monitor kedua sebelum mulai.</li>
 <li>Ujian berjalan dalam layar penuh. Membuka tab, aplikasi, atau layar lain dicatat sebagai <b>pelanggaran</b>.</li>
 <li id="atSw"><b>SolidWorks boleh dipakai</b>, tetapi hanya lewat tombol <b>Buka SolidWorks</b>. Waktu pemakaiannya dicatat dan waktu ujian tetap berjalan.</li>
 <li id="atTol"></li><li>Buka SolidWorks sebelum mulai, matikan notifikasi, dan tutup aplikasi lain. Siapkan kertas coretan dan kalkulator fisik.</li><li>Jawaban tersimpan otomatis dan terkirim saat dikumpulkan atau saat waktu habis.</li><li>Sertifikat Peserta dapat diunduh setelah hasil terkirim, atau nanti dengan masuk lagi.</li></ul>
 </div><div class="akun"><div class="tab" id="tab"><button type="button" id="tM" class="u" aria-pressed="true">Masuk</button><button type="button" id="tD" aria-pressed="false">Daftar</button></div>
 <form id="fl"><h2>Masuk</h2><label for="lnim">NIM</label><input type="text" id="lnim" inputmode="numeric" maxlength="15" autocomplete="username"><label for="lsd">Kata sandi</label><input type="password" id="lsd" maxlength="72" autocomplete="current-password"><p class="galat" id="gm" role="alert"></p><button class="u">Masuk</button><p class="bantu">Belum punya akun? Pilih Daftar. Lupa kata sandi? Hubungi dosen.</p></form>
-<form id="fd" hidden><h2>Daftar akun</h2><label for="nim">NIM</label><input type="text" id="nim" inputmode="numeric" maxlength="15" autocomplete="username"><label for="nama">Nama lengkap</label><input type="text" id="nama" maxlength="80" autocomplete="name"><p class="bantu">Tulis sesuai yang ingin tercetak di sertifikat.</p><label for="kelas">Kode kelas</label><input type="text" id="kelas" maxlength="20" placeholder="07TIDP005" autocomplete="off">
+<form id="fd" hidden><h2>Daftar akun</h2><label for="nim">NIM</label><input type="text" id="nim" inputmode="numeric" maxlength="15" autocomplete="username"><label for="nama">Nama lengkap</label><input type="text" id="nama" maxlength="80" autocomplete="name"><p class="bantu">NIM dan nama harus sama dengan daftar peserta dari dosen.</p>
 <label for="ft">Pas foto untuk sertifikat</label><div class="ftb"><canvas id="fc" width="208" height="330" aria-label="Pratinjau foto" role="img"></canvas><div><input type="file" id="ft" accept="image/*"><p>Wajah terlihat jelas, tegak, dan rapi. Foto tercetak di sertifikat dan dapat dilihat dosen.</p><div id="fa" hidden><label for="fz">Perbesar</label><input type="range" id="fz" min="1" max="3" step="0.02" value="1"><p>Geser foto pada kotak untuk mengatur posisinya.</p></div></div></div>
 <label for="sd1">Buat kata sandi</label><input type="password" id="sd1" maxlength="72" autocomplete="new-password"><p class="bantu">Minimal 6 karakter. Jangan memakai kata sandi akun lain.</p><label for="sd2">Ulangi kata sandi</label><input type="password" id="sd2" maxlength="72" autocomplete="new-password"><p class="galat" id="gd" role="alert"></p><button class="u">Daftar</button></form>
 <form id="fm" autocomplete="off" hidden><h2>Siap ujian</h2><div class="prof"><img id="pf" alt="Foto peserta"><div><b id="pn"></b><span id="pk"></span><button type="button" id="bO">Keluar</button></div></div>
@@ -2502,12 +2502,12 @@ $('fl').onsubmit=async e=>{e.preventDefault();const g=t=>{$('gm').textContent=t}
   try{const a=COBA?(baca(KA)?.nim===nim?baca(KA):{galat:'Mode uji coba: NIM ini belum didaftarkan.'}):await sibuk($('fl'),'Memeriksa',()=>rpc('sw_masuk',{p_ujian:ATUR.id,p_nim:nim,p_sandi:sandi}));
     if(a.galat)return g(a.galat);AK=a;ingat();$('lsd').value='';siap()}catch(x){g(x.message)}};
 $('fd').onsubmit=async e=>{e.preventDefault();const g=t=>{$('gd').textContent=t};g('');
-  const nim=$('nim').value.replace(/\s/g,''),nama=$('nama').value.trim().replace(/\s+/g,' '),kelas=$('kelas').value.trim().toUpperCase(),sandi=$('sd1').value;
+  const nim=$('nim').value.replace(/\s/g,''),nama=$('nama').value.trim().replace(/\s+/g,' '),sandi=$('sd1').value;
   if(!/^\d{8,15}$/.test(nim))return g('NIM harus berupa 8 sampai 15 angka.');
-  if(nama.length<3)return g('Isi nama lengkap.');if(!kelas)return g('Isi kode kelas.');
+  if(nama.length<3)return g('Isi nama lengkap.');
   if(ATUR.fotoWajib&&!F)return g('Pilih pas foto untuk sertifikat.');
   if(sandi.length<6)return g('Kata sandi minimal 6 karakter.');if(sandi!==$('sd2').value)return g('Kedua kata sandi tidak sama.');
-  try{const foto=fotoJadi();if(COBA){AK={nim,nama,kelas,foto,hasil:null};simpanLS(KA,AK)}else AK=await sibuk($('fd'),'Mendaftarkan',()=>rpc('sw_daftar',{p_ujian:ATUR.id,p_nim:nim,p_nama:nama,p_kelas:kelas,p_foto:foto,p_sandi:sandi}));
+  try{const foto=fotoJadi();if(COBA){AK={nim,nama,kelas:'UJI COBA',foto,hasil:null};simpanLS(KA,AK)}else AK=await sibuk($('fd'),'Mendaftarkan',()=>rpc('sw_daftar',{p_ujian:ATUR.id,p_nim:nim,p_nama:nama,p_foto:foto,p_sandi:sandi}));
     $('sd1').value=$('sd2').value='';ingat();siap()}catch(x){g(x.message)}};
 
 $('fm').onsubmit=async e=>{e.preventDefault();const g=t=>{$('gl').textContent=t};g('');if(!AK)return pilih('M');
