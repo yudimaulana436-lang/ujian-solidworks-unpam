@@ -51,7 +51,7 @@ label{display:block;font-weight:600;margin:14px 0 4px}input[type=text],input[typ
 <li id="atSw"><b>SolidWorks boleh dipakai</b>, tetapi hanya lewat tombol <b>Buka SolidWorks</b>. Waktu pemakaiannya dicatat dan waktu ujian tetap berjalan.</li>
 <li id="atTol"></li><li>Buka SolidWorks sebelum mulai, matikan notifikasi, dan tutup aplikasi lain. Siapkan kertas coretan dan kalkulator fisik.</li><li>Jawaban tersimpan otomatis dan terkirim saat dikumpulkan atau saat waktu habis.</li><li>Sertifikat Peserta dapat diunduh setelah hasil terkirim, atau nanti dengan masuk lagi.</li></ul>
 </div><div class="akun"><div class="tab" id="tab"><button type="button" id="tM" class="u" aria-pressed="true">Masuk</button><button type="button" id="tD" aria-pressed="false">Daftar</button></div>
-<form id="fl"><h2>Masuk</h2><label for="lnim">NIM</label><input type="text" id="lnim" inputmode="numeric" maxlength="15" autocomplete="username"><label for="lsd">Kata sandi</label><input type="password" id="lsd" maxlength="72" autocomplete="current-password"><p class="galat" id="gm" role="alert"></p><button class="u">Masuk</button><p class="bantu">Belum punya akun? Pilih Daftar. Lupa kata sandi? Hubungi dosen.</p></form>
+<form id="fl"><h2>Masuk</h2><label for="lnim">NIM mahasiswa atau email dosen</label><input type="text" id="lnim" maxlength="120" autocomplete="username" autocapitalize="off" spellcheck="false"><label for="lsd">Kata sandi</label><input type="password" id="lsd" maxlength="72" autocomplete="current-password"><p class="galat" id="gm" role="alert"></p><button class="u">Masuk</button><p class="bantu">Belum punya akun? Pilih Daftar. Lupa kata sandi? Hubungi dosen.</p></form>
 <form id="fd" hidden><h2>Daftar akun</h2><label for="nim">NIM</label><input type="text" id="nim" inputmode="numeric" maxlength="15" autocomplete="username"><label for="nama">Nama lengkap</label><input type="text" id="nama" maxlength="80" autocomplete="name"><p class="bantu">NIM dan nama harus sama dengan daftar peserta dari dosen.</p>
 <label for="ft">Pas foto untuk sertifikat</label><div class="ftb"><canvas id="fc" width="208" height="330" aria-label="Pratinjau foto" role="img"></canvas><div><input type="file" id="ft" accept="image/*"><p>Wajah terlihat jelas, tegak, dan rapi. Foto tercetak di sertifikat dan dapat dilihat dosen.</p><div id="fa" hidden><label for="fz">Perbesar</label><input type="range" id="fz" min="1" max="3" step="0.02" value="1"><p>Geser foto pada kotak untuk mengatur posisinya.</p></div></div></div>
 <label for="sd1">Buat kata sandi</label><input type="password" id="sd1" maxlength="72" autocomplete="new-password"><p class="bantu">Minimal 6 karakter. Jangan memakai kata sandi akun lain.</p><label for="sd2">Ulangi kata sandi</label><input type="password" id="sd2" maxlength="72" autocomplete="new-password"><p class="galat" id="gd" role="alert"></p><button class="u">Daftar</button></form>
@@ -2497,8 +2497,16 @@ function siap(){$('tab').hidden=$('fl').hidden=$('fd').hidden=true;$('fm').hidde
   if(sudah())$('gl').textContent='Anda sudah menyelesaikan ujian ini.';else if(AK.hasil)$('gl').textContent='Ujian Anda sedang berjalan di perangkat atau peramban lain. Hubungi dosen bila ada kendala.';else muatInfo()}
 async function sibuk(f,t,a){const b=f.querySelector('.u[type=submit],.u:not([type])'),l=b.textContent;b.disabled=true;b.textContent=t;try{return await a()}finally{b.disabled=false;b.textContent=l}}
 $('bO').onclick=()=>{lupa();$('lsd').value='';pilih('M')};
+/* email dosen: masuk lewat Supabase Auth, lalu pindah ke portal dosen */
+async function masukDosen(email,password){const h={apikey:ATUR.kunci,'Content-Type':'application/json'};let r,d,u;
+  try{r=await fetch(ATUR.db+'/auth/v1/token?grant_type=password',{method:'POST',headers:h,body:JSON.stringify({email,password})});d=await r.json();
+    if(r.ok)u=await(await fetch(ATUR.db+'/rest/v1/sw_ujian?select=id&id=eq.'+ATUR.id,{headers:{...h,Authorization:'Bearer '+d.access_token}})).json()}catch{throw new Error('Tidak dapat terhubung ke server. Periksa internet, lalu coba lagi.')}
+  if(!r.ok)throw new Error(r.status===429?'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.':'Email atau kata sandi salah.');
+  if(!Array.isArray(u)||!u.length)throw new Error('Akun ini bukan akun dosen.');
+  sessionStorage.setItem('swx_dosen',JSON.stringify({T:d.access_token,segar:d.refresh_token,email}));$('lsd').value='';location.href='dosen.html'}
 $('fl').onsubmit=async e=>{e.preventDefault();const g=t=>{$('gm').textContent=t};g('');const nim=$('lnim').value.replace(/\s/g,''),sandi=$('lsd').value;
-  if(!/^\d{8,15}$/.test(nim)||!sandi)return g('Isi NIM dan kata sandi.');
+  if(nim.includes('@')&&sandi)try{return await sibuk($('fl'),'Memeriksa',()=>masukDosen(nim.toLowerCase(),sandi))}catch(x){return g(x.message)}
+  if(!/^\d{8,15}$/.test(nim)||!sandi)return g('Isi NIM atau email, dan kata sandi.');
   try{const a=COBA?(baca(KA)?.nim===nim?baca(KA):{galat:'Mode uji coba: NIM ini belum didaftarkan.'}):await sibuk($('fl'),'Memeriksa',()=>rpc('sw_masuk',{p_ujian:ATUR.id,p_nim:nim,p_sandi:sandi}));
     if(a.galat)return g(a.galat);AK=a;ingat();$('lsd').value='';siap()}catch(x){g(x.message)}};
 $('fd').onsubmit=async e=>{e.preventDefault();const g=t=>{$('gd').textContent=t};g('');
